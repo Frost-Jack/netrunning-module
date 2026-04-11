@@ -40,9 +40,9 @@
       "path": "languages/en.json"
     }
   ],
-  "url": "",
-  "manifest": "",
-  "download": "",
+  "url": "https://github.com/Frost-Jack/netrunning-module",
+  "manifest": "https://github.com/Frost-Jack/netrunning-module/releases/latest/download/module.json",
+  "download": "https://github.com/Frost-Jack/netrunning-module/releases/latest/download/module.zip",
   "license": "LICENSE",
   "readme": "README.md"
 }
