@@ -1,0 +1,282 @@
+{{!-- Netrunning HUD — module/netrunning-module --}}
+<div class="nr-hud-root">
+
+  {{!-- ── Header ──────────────────────────────────────────────────────────── --}}
+  <div class="nr-header">
+    <div class="nr-header-left">
+      <img class="nr-actor-img" src="{{actor.img}}" alt="{{actor.name}}" title="{{actor.name}}">
+      <div class="nr-actor-info">
+        <span class="nr-actor-name">{{actor.name}}</span>
+        {{#if hasCyberdeck}}
+          <span class="nr-cyberdeck-name">⟨ {{cyberdeck.name}} ⟩</span>
+        {{else}}
+          <span class="nr-no-cyberdeck">No cyberdeck equipped</span>
+        {{/if}}
+      </div>
+    </div>
+
+    {{!-- Combat status badge --}}
+    {{#if isActiveTurn}}
+      <div class="nr-turn-badge active-turn">YOUR TURN</div>
+    {{/if}}
+  </div>
+
+  {{!-- ── NET Actions Counter ────────────────────────────────────────────── --}}
+  <div class="nr-actions-section">
+    <div class="nr-actions-label">NET ACTIONS</div>
+    <div class="nr-actions-pips">
+      {{#each actionsArray}}
+        {{#if this}}
+          <span class="nr-pip nr-pip-full" title="Action available"></span>
+        {{else}}
+          <span class="nr-pip nr-pip-spent" title="Action spent"></span>
+        {{/if}}
+      {{/each}}
+    </div>
+    <div class="nr-actions-count">
+      <span class="nr-actions-remaining">{{netActionsRemaining}}</span>
+      <span class="nr-actions-sep">/</span>
+      <span class="nr-actions-max">{{netActionsMax}}</span>
+    </div>
+    <div class="nr-actions-controls">
+      <a class="nr-use-action" title="Spend 1 NET action">
+        <i class="fas fa-minus-circle"></i>
+      </a>
+      <a class="nr-reset-actions" title="Reset NET actions (start of turn)">
+        <i class="fas fa-redo-alt"></i>
+      </a>
+    </div>
+  </div>
+
+  {{#if hasCyberdeck}}
+
+    {{!-- ── Interface Abilities ──────────────────────────────────────────── --}}
+    <div class="nr-section">
+      <div class="nr-section-header">
+        <i class="fas fa-terminal"></i>
+        <span>Interface Abilities</span>
+        {{#if netRoleItem}}
+          <span class="nr-role-tag">{{netRoleItem.system.mainRoleAbility}} {{netRoleItem.system.rank}}</span>
+        {{/if}}
+      </div>
+      <div class="nr-abilities-grid">
+        {{#each interfaceAbilities}}
+          <a class="nr-interface-ability nr-ability-btn"
+             data-roll-type="interfaceAbility"
+             data-interface-ability="{{key}}"
+             data-cyberdeck-id="{{../cyberdeckId}}"
+             title="Roll {{label}}">
+            {{label}}
+          </a>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- ── Installed Programs ────────────────────────────────────────────── --}}
+    <div class="nr-section">
+      <div class="nr-section-header">
+        <i class="fas fa-compact-disc"></i>
+        <span>Installed Programs</span>
+        <span class="nr-count-tag">{{installedPrograms.length}} programs</span>
+      </div>
+
+      {{#if installedPrograms.length}}
+        <div class="nr-programs-table">
+          <div class="nr-programs-header nr-installed-row">
+            <span class="nr-col-name">Name</span>
+            <span class="nr-col-class">Class</span>
+            <span class="nr-col-stats">ATK / DEF</span>
+            <span class="nr-col-rez">REZ</span>
+            <span class="nr-col-actions">Actions</span>
+          </div>
+          <div class="nr-programs-body">
+            {{#each installedPrograms}}
+              <div class="nr-program-row nr-installed-row {{#if isRezzed}}nr-program-rezzed{{/if}}"
+                   data-item-id="{{id}}">
+                <span class="nr-col-name">
+                  <a class="nr-item-view {{#if isRezzed}}nr-text-italic{{/if}}">{{name}}</a>
+                </span>
+                <span class="nr-col-class nr-class-tag nr-class-{{cls}}">{{cls}}</span>
+                <span class="nr-col-stats">
+                  {{#if isBlackIce}}
+                    {{atk}} / {{def}}
+                  {{else if isBoosterOrDefender}}
+                    — / {{def}}
+                  {{else}}
+                    {{atk}} / {{def}}
+                  {{/if}}
+                </span>
+                <span class="nr-col-rez">{{rezValue}}/{{rezMax}}</span>
+                <span class="nr-col-actions">
+                  {{!-- Roll DEF for booster/defender --}}
+                  {{#if isBoosterOrDefender}}
+                    <a class="nr-program-roll"
+                       data-roll-type="cyberdeckProgram"
+                       data-execution-type="def"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Roll Defense">
+                      <i class="fas fa-shield red-fg"></i>
+                    </a>
+                  {{/if}}
+                  {{!-- Roll ATK/DMG for offensive programs --}}
+                  {{#unless isBoosterOrDefender}}
+                    <a class="nr-program-roll"
+                       data-roll-type="cyberdeckProgram"
+                       data-execution-type="atk"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Roll Attack">
+                      <i class="fas fa-hand-fist red-fg"></i>
+                    </a>
+                    {{#if hasDamage}}
+                      <a class="nr-program-roll"
+                         data-roll-type="cyberdeckProgram"
+                         data-execution-type="damage"
+                         data-cyberdeck-id="{{../cyberdeckId}}"
+                         data-program-id="{{id}}"
+                         title="Roll Damage">
+                        <i class="fas fa-droplet red-fg"></i>
+                      </a>
+                    {{/if}}
+                  {{/unless}}
+                  {{!-- Rez / De-rez toggle --}}
+                  {{#if isRezzed}}
+                    <a class="nr-program-execution"
+                       data-execution-type="derez"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="De-rez program">
+                      <i class="far fa-circle-down"></i>
+                    </a>
+                  {{else}}
+                    <a class="nr-program-execution"
+                       data-execution-type="rez"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Rez program">
+                      <i class="far fa-circle-up"></i>
+                    </a>
+                  {{/if}}
+                </span>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      {{else}}
+        <div class="nr-empty-msg">No programs installed</div>
+      {{/if}}
+    </div>
+
+    {{!-- ── Rezzed Programs ──────────────────────────────────────────────── --}}
+    {{#if rezzedPrograms.length}}
+      <div class="nr-section">
+        <div class="nr-section-header">
+          <i class="fas fa-bolt"></i>
+          <span>Active (Rezzed) Programs</span>
+          <span class="nr-count-tag">{{rezzedPrograms.length}} active</span>
+        </div>
+        <div class="nr-programs-table">
+          <div class="nr-programs-header nr-rezzed-row">
+            <span class="nr-col-name">Name</span>
+            <span class="nr-col-per">PER</span>
+            <span class="nr-col-spd">SPD</span>
+            <span class="nr-col-atk">ATK</span>
+            <span class="nr-col-def">DEF</span>
+            <span class="nr-col-rez">REZ</span>
+            <span class="nr-col-actions">Actions</span>
+          </div>
+          <div class="nr-programs-body">
+            {{#each rezzedPrograms}}
+              <div class="nr-program-row nr-rezzed-row" data-item-id="{{id}}">
+                <span class="nr-col-name">
+                  <a class="nr-item-view">{{name}}</a>
+                </span>
+                <span class="nr-col-per">{{per}}</span>
+                <span class="nr-col-spd">{{spd}}</span>
+                <span class="nr-col-atk">{{atk}}</span>
+                <span class="nr-col-def">{{def}}</span>
+                <span class="nr-col-rez">
+                  <span class="nr-rez-val {{#unless rezAboveZero}}nr-rez-depleted{{/unless}}">
+                    {{rezValue}}/{{rezMax}}
+                  </span>
+                  {{#if rezAboveZero}}
+                    <a class="nr-program-execution nr-rez-minus"
+                       data-execution-type="reduce-rez"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Reduce REZ by 1">
+                      <i class="far fa-square-minus"></i>
+                    </a>
+                  {{/if}}
+                  <a class="nr-program-execution nr-rez-reset"
+                     data-execution-type="reset-rez"
+                     data-cyberdeck-id="{{../cyberdeckId}}"
+                     data-program-id="{{id}}"
+                     title="Reset REZ to max">
+                    <i class="fas fa-rotate-left"></i>
+                  </a>
+                </span>
+                <span class="nr-col-actions">
+                  {{#if isBlackIce}}
+                    <a class="nr-program-roll"
+                       data-roll-type="cyberdeckProgram"
+                       data-execution-type="atk"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Roll Attack">
+                      <i class="fas fa-hand-fist red-fg"></i>
+                    </a>
+                    {{#if hasDamage}}
+                      <a class="nr-program-roll"
+                         data-roll-type="cyberdeckProgram"
+                         data-execution-type="damage"
+                         data-cyberdeck-id="{{../cyberdeckId}}"
+                         data-program-id="{{id}}"
+                         title="Roll Damage">
+                        <i class="fas fa-droplet red-fg"></i>
+                      </a>
+                    {{/if}}
+                    <a class="nr-program-roll"
+                       data-roll-type="cyberdeckProgram"
+                       data-execution-type="def"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Roll Defense">
+                      <i class="fas fa-shield red-fg"></i>
+                    </a>
+                  {{else}}
+                    <a class="nr-program-roll"
+                       data-roll-type="cyberdeckProgram"
+                       data-execution-type="def"
+                       data-cyberdeck-id="{{../cyberdeckId}}"
+                       data-program-id="{{id}}"
+                       title="Roll Defense">
+                      <i class="fas fa-shield red-fg"></i>
+                    </a>
+                  {{/if}}
+                  {{!-- De-rez --}}
+                  <a class="nr-program-execution"
+                     data-execution-type="derez"
+                     data-cyberdeck-id="{{../cyberdeckId}}"
+                     data-program-id="{{id}}"
+                     title="De-rez program">
+                    <i class="far fa-circle-down"></i>
+                  </a>
+                </span>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+    {{/if}}
+
+  {{else}}
+    {{!-- No cyberdeck equipped --}}
+    <div class="nr-no-cyberdeck-msg">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p>No cyberdeck equipped. Equip a cyberdeck to access netrunning functions.</p>
+    </div>
+  {{/if}}
+
+</div>

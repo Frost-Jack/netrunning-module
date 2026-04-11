@@ -1,0 +1,412 @@
+/* ============================================================
+   Netrunning HUD — styles/module.css
+   Cyberpunk RED aesthetic: dark panels, cyan/red accents,
+   monospace typography.
+   ============================================================ */
+
+/* ── Window chrome ─────────────────────────────────────────────────────────── */
+
+.app.netrunning-hud {
+  background: #0a0a0f;
+  border: 1px solid #1affe4;
+  box-shadow: 0 0 18px rgba(26, 255, 228, 0.25), 0 0 4px rgba(26, 255, 228, 0.5);
+  color: #c8ffe8;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+}
+
+.app.netrunning-hud .window-header {
+  background: #050510;
+  border-bottom: 1px solid #1affe4;
+  color: #1affe4;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.app.netrunning-hud .window-title {
+  color: #1affe4;
+}
+
+.app.netrunning-hud .window-content {
+  background: #0a0a0f;
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* ── Root container ────────────────────────────────────────────────────────── */
+
+.nr-hud-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+
+.nr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #050510;
+  border-bottom: 1px solid #1a2030;
+}
+
+.nr-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nr-actor-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #1affe4;
+  object-fit: cover;
+}
+
+.nr-actor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nr-actor-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.nr-cyberdeck-name {
+  font-size: 11px;
+  color: #1affe4;
+  letter-spacing: 0.05em;
+}
+
+.nr-no-cyberdeck {
+  font-size: 11px;
+  color: #ff4444;
+}
+
+.nr-turn-badge {
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nr-turn-badge.active-turn {
+  background: #1affe4;
+  color: #050510;
+  box-shadow: 0 0 10px rgba(26, 255, 228, 0.6);
+  animation: nr-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes nr-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(26, 255, 228, 0.5); }
+  50%       { box-shadow: 0 0 18px rgba(26, 255, 228, 0.9); }
+}
+
+/* ── NET Actions ────────────────────────────────────────────────────────────── */
+
+.nr-actions-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #0d0d1a;
+  border-bottom: 1px solid #1a2030;
+}
+
+.nr-actions-label {
+  font-size: 11px;
+  color: #1affe4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nr-actions-pips {
+  display: flex;
+  gap: 5px;
+  flex-grow: 1;
+}
+
+.nr-pip {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #1affe4;
+  transition: background 0.2s;
+}
+
+.nr-pip-full {
+  background: #1affe4;
+  box-shadow: 0 0 6px rgba(26, 255, 228, 0.7);
+}
+
+.nr-pip-spent {
+  background: transparent;
+  opacity: 0.35;
+}
+
+.nr-actions-count {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1affe4;
+  white-space: nowrap;
+}
+
+.nr-actions-sep {
+  color: #555;
+  margin: 0 2px;
+}
+
+.nr-actions-controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nr-actions-controls a {
+  color: #666;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.nr-actions-controls a:hover {
+  color: #1affe4;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────────── */
+
+.nr-section {
+  border-bottom: 1px solid #1a2030;
+}
+
+.nr-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #0d0d1a;
+  font-size: 11px;
+  color: #1affe4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+.nr-section-header i {
+  color: #1affe4;
+  width: 14px;
+  text-align: center;
+}
+
+.nr-role-tag,
+.nr-count-tag {
+  margin-left: auto;
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 0;
+  text-transform: none;
+  background: #111122;
+  padding: 1px 6px;
+  border-radius: 8px;
+  border: 1px solid #222244;
+}
+
+/* ── Interface Abilities grid ───────────────────────────────────────────────── */
+
+.nr-abilities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 12px;
+}
+
+.nr-ability-btn {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #111122;
+  border: 1px solid #223344;
+  border-radius: 3px;
+  color: #88ccdd;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.nr-ability-btn:hover {
+  background: #1affe4;
+  border-color: #1affe4;
+  color: #050510;
+  box-shadow: 0 0 8px rgba(26, 255, 228, 0.5);
+  text-shadow: none;
+}
+
+/* ── Programs table ─────────────────────────────────────────────────────────── */
+
+.nr-programs-table {
+  padding: 4px 0 8px;
+}
+
+.nr-programs-header {
+  display: flex;
+  align-items: center;
+  padding: 3px 12px;
+  font-size: 10px;
+  color: #445566;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #111122;
+  margin-bottom: 2px;
+}
+
+.nr-program-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  transition: background 0.12s;
+  border-bottom: 1px solid #0d0d18;
+}
+
+.nr-program-row:hover {
+  background: #0d1020;
+}
+
+.nr-program-row.nr-program-rezzed {
+  background: #0a1a14;
+}
+
+.nr-program-row.nr-program-rezzed:hover {
+  background: #0d2018;
+}
+
+/* ── Column widths (installed) ──────────────────────────────────────────────── */
+
+.nr-installed-row .nr-col-name    { flex: 2 1 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nr-installed-row .nr-col-class   { flex: 0 0 64px;  text-align: center; }
+.nr-installed-row .nr-col-stats   { flex: 0 0 60px;  text-align: center; color: #aaa; }
+.nr-installed-row .nr-col-rez     { flex: 0 0 50px;  text-align: center; color: #aaa; }
+.nr-installed-row .nr-col-actions { flex: 0 0 90px;  display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+
+/* ── Column widths (rezzed) ─────────────────────────────────────────────────── */
+
+.nr-rezzed-row .nr-col-name    { flex: 2 1 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nr-rezzed-row .nr-col-per,
+.nr-rezzed-row .nr-col-spd,
+.nr-rezzed-row .nr-col-atk,
+.nr-rezzed-row .nr-col-def    { flex: 0 0 32px; text-align: center; color: #aaa; }
+.nr-rezzed-row .nr-col-rez     { flex: 0 0 80px; display: flex; align-items: center; gap: 4px; justify-content: center; }
+.nr-rezzed-row .nr-col-actions { flex: 0 0 90px; display: flex; gap: 5px; justify-content: flex-end; align-items: center; }
+
+/* ── Program class tags ─────────────────────────────────────────────────────── */
+
+.nr-class-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nr-class-blackice  { background: #2a0a0a; color: #ff4444; border: 1px solid #551111; }
+.nr-class-booster   { background: #0a1a2a; color: #44aaff; border: 1px solid #114466; }
+.nr-class-defender  { background: #0a1a0a; color: #44ff88; border: 1px solid #115522; }
+
+/* ── Links inside program rows ──────────────────────────────────────────────── */
+
+.nr-item-view {
+  color: #c8ffe8;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.nr-item-view:hover {
+  color: #1affe4;
+  text-decoration: underline !important;
+}
+
+.nr-text-italic {
+  font-style: italic;
+  color: #1affe4;
+}
+
+/* ── Action icons in program rows ───────────────────────────────────────────── */
+
+.nr-program-row a[class^="nr-"],
+.nr-program-row a[class*=" nr-"] {
+  cursor: pointer;
+  font-size: 13px;
+  color: #445566;
+  transition: color 0.15s;
+  text-decoration: none !important;
+}
+
+.nr-program-roll:hover         { color: #ff4444 !important; }
+.nr-program-execution:hover    { color: #1affe4 !important; }
+.nr-rez-minus:hover            { color: #ffaa00 !important; }
+.nr-rez-reset:hover            { color: #44aaff !important; }
+
+/* .red-fg is the system class used for offensive action icons */
+.red-fg { color: #ff4444 !important; }
+
+/* ── REZ values ─────────────────────────────────────────────────────────────── */
+
+.nr-rez-val { font-size: 12px; color: #88bb99; }
+.nr-rez-depleted { color: #aa2222; }
+
+/* ── Empty / error messages ─────────────────────────────────────────────────── */
+
+.nr-empty-msg {
+  padding: 8px 12px;
+  color: #334455;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.nr-no-cyberdeck-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  color: #ff4444;
+  text-align: center;
+  gap: 12px;
+}
+
+.nr-no-cyberdeck-msg i {
+  font-size: 32px;
+  opacity: 0.6;
+}
+
+.nr-no-cyberdeck-msg p {
+  margin: 0;
+  color: #667788;
+  font-size: 13px;
+}
+
+/* ── Scrollable programs body ───────────────────────────────────────────────── */
+
+.nr-programs-body {
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #1affe4 #050510;
+}
+
+.nr-programs-body::-webkit-scrollbar        { width: 5px; }
+.nr-programs-body::-webkit-scrollbar-track  { background: #050510; }
+.nr-programs-body::-webkit-scrollbar-thumb  { background: #1affe4; border-radius: 3px; }

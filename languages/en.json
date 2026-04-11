@@ -1,3 +1,11 @@
 {
-    "MODULE.hello": "hello"
+  "NR.button.netrunning": "Netrunning Mode",
+  "NR.warnings.noNetActionsRemaining": "No NET actions remaining this turn.",
+  "NR.warnings.noCyberdeck": "No cyberdeck equipped. Equip a cyberdeck to access netrunning functions.",
+  "NR.warnings.noActor": "Netrunning HUD: you do not have an owned character actor.",
+  "NR.warnings.noActors": "Netrunning HUD: no character actors found.",
+  "NR.info.hudSentToPlayer": "Netrunning HUD sent to {name}.",
+  "NR.dialog.selectActor": "Open Netrunning HUD for:",
+  "NR.dialog.title": "Netrunning HUD — Select Actor",
+  "NR.dialog.gmNote": "If the actor is owned by a player, the HUD will open on their screen."
 }
